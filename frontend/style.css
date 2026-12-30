@@ -1,0 +1,159 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --clr-bg: #1b1b1b;
+  --clr-contianer: #0c0c0c;
+  --clr-surface: #1d1d1e;
+  --clr-border: #2d2d2e;
+  --clr-border-active: #3c3c3c;
+  --clr-fg: #efeff4;
+  --clr-fg-dull: #a7a7a8;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 62.5%;
+}
+
+body {
+  width: 100dvw;
+  height: 100dvh;
+  overflow: hidden;
+
+  background-color: var(--clr-bg);
+  color: var(--clr-fg);
+
+  font-size: 1.6rem;
+
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h2,
+h3,
+h4,
+a,
+button {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+button {
+  border: none;
+  outline: none;
+  background: transparent;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    filter: brightness(1.2);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+header {
+  background-color: var(--clr-contianer);
+  padding: 1.6rem 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.6rem;
+  border-bottom: 1px solid var(--clr-border);
+
+  @media (min-width: 640px) {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+header h2 {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+header button {
+  background-color: #5ca25c;
+  padding: 0.8rem 1.6rem;
+  border-radius: 0.4rem;
+  color: var(--clr-contianer);
+  font-weight: 500;
+}
+
+main {
+  padding: 1.6rem;
+}
+
+.filters {
+  color: #a7a7a8;
+
+  .wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+
+    button {
+      display: inline-flex;
+      padding: 0.4rem 0.8rem;
+      background-color: var(--clr-contianer);
+      border-radius: 0.4rem;
+      border: 1px solid var(--clr-border);
+    }
+
+    button.active {
+      border: 1px solid var(--clr-border-active);
+      background-color: var(--clr-surface);
+    }
+  }
+
+  h3 {
+    margin-top: 1.6rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--clr-border);
+
+    #student-count {
+      color: var(--clr-fg);
+    }
+  }
+}
+
+#student-list {
+  margin: 0 auto;
+  padding: 1.6rem;
+  display: grid;
+  grid-template-columns: 1fr;
+
+  gap: 1.6rem;
+  max-width: 1024px;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 740px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+table.student-record {
+  border-collapse: collapse;
+  margin: 1.6rem auto 0;
+  border-color: var(--clr-border-active);
+  color: var(--clr-fg-dull);
+}
+
+th,
+td {
+  padding: 0.8rem 1.6rem;
+}
+
+th {
+  color: var(--clr-fg);
+}
